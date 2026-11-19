@@ -51,6 +51,28 @@ def can_view_courses(username, field_name="course_id", **kwargs):
         return NO_COURSES
 
 
+def clickhouse_where_in(values):
+    """
+    Return values as a ClickHouse list of literals, such as ('a', 'b'), for IN.
+
+    Use it instead of Superset's where_in filter on ClickHouse datasets: where_in
+    escapes a quote by doubling it but leaves backslashes alone, and ClickHouse
+    reads a backslash as an escape, so a value ending in a backslash closes the
+    string early and the rest of the value runs as SQL. Numbers are left
+    unquoted; anything else is quoted as a string.
+    """
+    if isinstance(values, (str, bytes)) or not hasattr(values, "__iter__"):
+        values = [values]
+
+    def literal(value):
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            return str(value)
+        escaped = str(value).replace("\\", "\\\\").replace("'", "\\'")
+        return f"'{escaped}'"
+
+    return "(" + ", ".join(literal(value) for value in values) + ")"
+
+
 def translate_column(column_name):
     """
     Translate a string to the given language.

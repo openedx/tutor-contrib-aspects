@@ -19,6 +19,7 @@ try:
 except ImportError:
     _TUTORMFE_AVAILABLE = False
 
+from . import competency_dashboard
 from .__about__ import __version__
 from .commands_v1 import COMMANDS as TUTOR_V1_COMMANDS
 from .commands_v1 import DO_COMMANDS as TUTOR_V1_DO_COMMANDS
@@ -77,6 +78,16 @@ hooks.Filters.CONFIG_DEFAULTS.add_items(
             "ASPECTS_PII_CHART_UUIDS",
             [
                 "447a194b-dbed-4a82-a899-2df8e01e84b1",  # Learners (At Risk)
+                "a0e65b39-e03f-5b8c-af91-c08f3c456f96",  # Mastery Progress Overview
+            ],
+        ),
+        # If PII is turned off (default), these dashboard tabs are removed at import,
+        # with everything in them. For tabs whose charts all show PII: hiding the
+        # charts with ASPECTS_PII_CHART_UUIDS would leave an empty tab behind.
+        (
+            "ASPECTS_PII_DASHBOARD_TABS",
+            [
+                "TAB-competency-learner",  # Competency Dashboard: Learner Assessment
             ],
         ),
         ("ASPECTS_ENABLE_EVENT_BUS_CONSUMER", False),
@@ -679,6 +690,11 @@ hooks.Filters.ENV_TEMPLATE_ROOTS.add_items(
     [
         str(importlib_resources.files("tutoraspects") / "templates"),
     ]
+)
+
+hooks.Filters.ENV_TEMPLATE_VARIABLES.add_item(
+    # Statuses, colours and shared SQL of the Competency dashboard's assets.
+    ("COMPETENCY_DASHBOARD", competency_dashboard)
 )
 
 hooks.Filters.ENV_TEMPLATE_TARGETS.add_items(

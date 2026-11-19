@@ -1,0 +1,511 @@
+_file_name: competency_learner_status.yaml
+always_filter_main_dttm: false
+cache_timeout: null
+catalog: null
+columns:
+- advanced_data_type: null
+  column_name: org
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Organization
+- advanced_data_type: null
+  column_name: course_key
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Course Key
+- advanced_data_type: null
+  column_name: course_name
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Course Name
+- advanced_data_type: null
+  column_name: actor_id
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Actor ID
+- advanced_data_type: null
+  column_name: tag_id
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: Int64
+  verbose_name: Competency ID
+- advanced_data_type: null
+  column_name: competency
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Competency
+- advanced_data_type: null
+  column_name: competency_path
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Competency Path
+- advanced_data_type: null
+  column_name: is_parent
+  datetime_format: null
+  description: '1 for a competency with sub-competencies: core rolls its status up from them'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: UInt8
+  verbose_name: Parent Competency
+- advanced_data_type: null
+  column_name: taxonomy_id
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: Int64
+  verbose_name: Taxonomy ID
+- advanced_data_type: null
+  column_name: status
+  datetime_format: null
+  description: 'The status the row shows: the course status, or the competency-level status (across courses) for rows without a course and for parent competencies that core rolls up or marked Demonstrated'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Competency Status
+- advanced_data_type: null
+  column_name: status_rank
+  datetime_format: null
+  description: 'The status by effort: 1 Available, 2 Partially Attempted, 3 Not Demonstrated, 4 Demonstrated'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: UInt8
+  verbose_name: Status Rank
+- advanced_data_type: null
+  column_name: course_status
+  datetime_format: null
+  description: 'The learner''s status in the row''s course, from core''s course-level criteria group'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Course Status
+- advanced_data_type: null
+  column_name: first_status_at
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: true
+  python_date_format: null
+  type: Nullable(DateTime64(6))
+  verbose_name: First Status Date
+- advanced_data_type: null
+  column_name: mastered_at
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: true
+  python_date_format: null
+  type: Nullable(DateTime64(6))
+  verbose_name: Mastery Date
+- advanced_data_type: null
+  column_name: first_attempt_at
+  datetime_format: null
+  description: 'The earliest of the learner''s first graded answer (a scored problem submission) on content tagged with the competency in the row''s course, core''s first judgement of one of its assessments in that course, and the first status shown. Page views do not count'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: true
+  python_date_format: null
+  type: Nullable(DateTime64(6))
+  verbose_name: First Attempt Date
+- advanced_data_type: null
+  column_name: time_to_mastery_seconds
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: Nullable(Int64)
+  verbose_name: Time to Mastery (seconds)
+- advanced_data_type: null
+  column_name: name
+  datetime_format: null
+  description: 'The learner''s name; the username, or the first 8 characters of the actor id, when the event sink has no name'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Learner
+- advanced_data_type: null
+  column_name: username
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Username
+- advanced_data_type: null
+  column_name: email
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Email
+- advanced_data_type: null
+  column_name: status_display
+  datetime_format: null
+  description: 'The status followed by its colour square, as HTML for tables. The status comes first, so the cross-filter pill in the filter bar shows the readable status before the HTML'
+  expression: |-
+    concat(
+        status,
+        ' <span style="color: ',
+        {{ COMPETENCY_DASHBOARD.status_color('status') }},
+        '">&#9632;</span>'
+    )
+  extra: {}
+  filterable: false
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Competency Status
+- advanced_data_type: null
+  column_name: competency_label
+  datetime_format: null
+  description: The competency name cut to 30 characters, with an ellipsis, for chart axis labels. Filter on competency, not on this column
+  expression: |-
+    if(
+        lengthUTF8(competency) > 30,
+        concat(trimRight(leftUTF8(competency, 29)), '…'),
+        competency
+    )
+  extra: {}
+  filterable: false
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Competency
+- advanced_data_type: null
+  column_name: competency_path_display
+  datetime_format: null
+  description: The competency's full path from the taxonomy root, in small grey text, as HTML for tables. Empty for top-level competencies, whose path is the competency itself. Superset's HTML sanitizer drops details/summary, so it can't be collapsible
+  expression: |-
+    if(
+        competency_path = competency,
+        '',
+        concat(
+            '<span style="color:{{ COMPETENCY_DASHBOARD.RESULT_COLORS['neutral_text'] }};font-size:12px">',
+            competency_path,
+            '</span>'
+        )
+    )
+  extra: {}
+  filterable: false
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Full Competency Path
+- advanced_data_type: null
+  column_name: assessment_snapshot
+  datetime_format: null
+  description: 'The competency''s assessments in the row''s course, one square each in its status colour (Demonstrated: met the rule, Not Demonstrated: below the rule, Available: no result yet), and how many were met. Not Applicable when the competency has no assessments of its own in the course, such as a parent assessed only through its sub-competencies'
+  expression: |-
+    if(
+        assessments_total = 0,
+        'Not Applicable',
+        concat(
+            repeat('<span style="color:{{ COMPETENCY_DASHBOARD.STATUS_COLORS['Demonstrated'] }}">&#9632;</span>', assessments_met),
+            repeat('<span style="color:{{ COMPETENCY_DASHBOARD.STATUS_COLORS['Not Demonstrated'] }}">&#9632;</span>', assessments_below),
+            repeat(
+                '<span style="color:{{ COMPETENCY_DASHBOARD.STATUS_COLORS['Available'] }}">&#9632;</span>',
+                greatest(assessments_total - assessments_met - assessments_below, 0)
+            ),
+            ' ',
+            toString(assessments_met),
+            ' of ',
+            toString(assessments_total)
+        )
+    )
+  extra: {}
+  filterable: false
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Assessment Snapshot
+- advanced_data_type: null
+  column_name: assessments_total
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: UInt64
+  verbose_name: Assessments
+- advanced_data_type: null
+  column_name: assessments_met
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: UInt64
+  verbose_name: Assessments Met
+- advanced_data_type: null
+  column_name: assessments_below
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: UInt64
+  verbose_name: Assessments Below Rule
+currency_code_column: null
+database_uuid: 21174b6c-4d40-4958-8161-d6c3cf5e77b6
+default_endpoint: null
+description: 'One row per learner x competency x course that assesses it, where the learner is enrolled or has a course status, plus one row with an empty course for a competency status without such a course'
+extra: {}
+fetch_values_predicate: null
+filter_select_enabled: true
+folders: null
+main_dttm_col: mastered_at
+metrics:
+- currency: null
+  d3format: null
+  description: null
+  expression: uniqExactIf(actor_id, status = 'Available')
+  extra: {}
+  metric_name: Available
+  metric_type: null
+  verbose_name: Available
+  warning_text: null
+- currency: null
+  d3format: null
+  description: null
+  expression: uniqExactIf(actor_id, status = 'Partially Attempted')
+  extra: {}
+  metric_name: Partially Attempted
+  metric_type: null
+  verbose_name: Partially Attempted
+  warning_text: null
+- currency: null
+  d3format: null
+  description: null
+  expression: uniqExactIf(actor_id, status = 'Not Demonstrated')
+  extra: {}
+  metric_name: Not Demonstrated
+  metric_type: null
+  verbose_name: Not Demonstrated
+  warning_text: null
+- currency: null
+  d3format: null
+  description: null
+  expression: uniqExactIf(actor_id, status = 'Demonstrated')
+  extra: {}
+  metric_name: Demonstrated
+  metric_type: null
+  verbose_name: Demonstrated
+  warning_text: null
+- currency: null
+  d3format: null
+  description: 'The highest status rank in the group, to sort rows and filter options by status'
+  expression: max(status_rank)
+  extra: {}
+  metric_name: max_status_rank
+  metric_type: null
+  verbose_name: Status Rank
+  warning_text: null
+- currency: null
+  d3format: null
+  description: null
+  expression: COUNT(DISTINCT actor_id)
+  extra: {}
+  metric_name: learners
+  metric_type: null
+  verbose_name: Learners
+  warning_text: null
+- currency: null
+  d3format: null
+  description: null
+  expression: uniqExactIf((actor_id, tag_id, course_key), mastered_at is not null)
+  extra: {}
+  metric_name: competencies_mastered
+  metric_type: null
+  verbose_name: Competencies Mastered
+  warning_text: null
+- currency: null
+  d3format: null
+  description: null
+  expression: min(first_attempt_at)
+  extra: {}
+  metric_name: first_attempt
+  metric_type: null
+  verbose_name: First Attempt
+  warning_text: null
+- currency: null
+  d3format: null
+  description: null
+  expression: max(mastered_at)
+  extra: {}
+  metric_name: mastery_date
+  metric_type: null
+  verbose_name: Mastery Date
+  warning_text: null
+- currency: null
+  d3format: null
+  description: null
+  expression: count(*)
+  extra: {}
+  metric_name: count
+  metric_type: null
+  verbose_name: Count
+  warning_text: null
+normalize_columns: true
+offset: 0
+params: null
+schema: '{{ DBT_PROFILE_TARGET_DATABASE }}'
+sql: |
+  select *
+  from (
+    {% filter indent(width=4) %}{% include 'openedx-assets/queries/competency_learner_status.sql' %}{% endfilter %}
+  )
+  where 1 = 1
+  {% raw -%}
+  {#- The table search (Mastery Progress Overview) sends `col ILIKE 'text%'`, which only matches the start
+      of the text. For these columns, take those filters out of the outer query
+      and match the text anywhere, case-insensitively. Cross-filters on the same
+      columns (IN, ==) are applied here too, because remove_filter takes them all;
+      any other operator on these columns is dropped. -#}
+  {%- for col in ['name', 'username', 'email', 'competency'] %}
+  {%- for f in get_filters(col, remove_filter=True) %}
+  {%- if f.get('op') in ('ILIKE', 'LIKE') %}
+  and positionCaseInsensitiveUTF8(ifNull({{ col }}, ''), {{ clickhouse_where_in(f.get('val') | replace('%', '')) }}) > 0
+  {%- elif f.get('op') == 'IN' %}
+  and {{ col }} in {{ clickhouse_where_in(f.get('val')) }}
+  {%- elif f.get('op') == '==' %}
+  and {{ col }} in {{ clickhouse_where_in(f.get('val')) }}
+  {%- endif %}
+  {%- endfor %}
+  {%- endfor %}
+  {%- endraw %}
+table_name: competency_learner_status
+template_params: {}
+uuid: 6012b2ac-11d5-50b0-be49-2f73f91fcfa3
+version: 1.0.0

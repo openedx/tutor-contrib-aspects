@@ -1,0 +1,226 @@
+_file_name: competency_grade_distribution.yaml
+always_filter_main_dttm: false
+cache_timeout: null
+catalog: null
+columns:
+- advanced_data_type: null
+  column_name: highest_grade_bin_start
+  datetime_format: null
+  description: 'Lower bound of the 10-point bin of the highest grade: 0, 10, ... 90'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: Int64
+  verbose_name: Grade Bin Start
+- advanced_data_type: null
+  column_name: highest_grade_bin
+  datetime_format: null
+  description: 'The bin as a range, 0–10 ... 90–100'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Best Attempt Grade (%)
+- advanced_data_type: null
+  column_name: course_key
+  datetime_format: null
+  description: 'The course run the counts are for; also what row-level security filters on'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Course Key
+- advanced_data_type: null
+  column_name: graded_learner_assessments
+  datetime_format: null
+  description: 'Learner x assessment pairs whose highest counted grade is in the bin; 0 for an empty bin'
+  expression: ''
+  extra: {}
+  filterable: false
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: UInt64
+  verbose_name: Graded Learner-Assessments
+- advanced_data_type: null
+  column_name: org
+  datetime_format: null
+  description: 'Filter column only: the dashboard filter is applied inside the query'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Organization
+- advanced_data_type: null
+  column_name: course_name
+  datetime_format: null
+  description: 'Filter column only: the dashboard filter is applied inside the query'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Course Name
+- advanced_data_type: null
+  column_name: competency
+  datetime_format: null
+  description: 'Filter column only: the dashboard filter is applied inside the query'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Competency
+- advanced_data_type: null
+  column_name: status
+  datetime_format: null
+  description: 'Filter column only: the dashboard filter is applied inside the query'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Competency Status
+- advanced_data_type: null
+  column_name: assessment
+  datetime_format: null
+  description: 'Filter column only: the cross-filter from Assessment Engagement is applied inside the query'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Assessment
+- advanced_data_type: null
+  column_name: rule_label
+  datetime_format: null
+  description: 'Filter column only: the cross-filter from Assessment Engagement is applied inside the query'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Mastery Rule
+currency_code_column: null
+database_uuid: 21174b6c-4d40-4958-8161-d6c3cf5e77b6
+default_endpoint: null
+description: 'competency_assessment_grades counted per 10-point best-grade bin, with every bin present even when empty. For Assessment Grade Distribution'
+extra: {}
+fetch_values_predicate: null
+filter_select_enabled: true
+folders: null
+main_dttm_col: null
+metrics:
+- currency: null
+  d3format: null
+  description: 'Learner x assessment pairs with a highest counted grade in the bin'
+  expression: 'sum(graded_learner_assessments)'
+  extra: {}
+  metric_name: graded_learner_assessments
+  metric_type: null
+  verbose_name: Graded Learner-Assessments
+  warning_text: null
+normalize_columns: true
+offset: 0
+params: null
+schema: '{{ DBT_PROFILE_TARGET_DATABASE }}'
+sql: |
+  -- Every 10-point bin, per course, with the number of learner x assessment pairs whose
+  -- highest counted grade falls in it; the chart sums the courses. Empty bins stay,
+  -- with 0, so Assessment Grade Distribution always shows 0–10 ... 90–100.
+  -- course_key is a column so Aspects' row-level security, which wraps every dataset
+  -- with course_key IN (the user's courses), can apply: each bin has a row for every
+  -- course with live criteria, so the bins stay whichever courses the user can see.
+  -- The dashboard filters and Assessment Engagement's cross-filters are applied here, before the bins
+  -- are joined: applied outside, they would drop the empty bins, whose filter
+  -- columns are blank. remove_filter keeps Superset from applying them again; an
+  -- operator other than IN, NOT IN, == and != on these columns is dropped.
+  with
+      grades as (
+          select actor_id, object_id, course_key, highest_grade_bin_start
+          from (
+              {% filter indent(width=12) %}{% include 'openedx-assets/queries/competency_assessment_grades.sql' %}{% endfilter %}
+          )
+          where
+              has_counted_grade
+              {% raw -%}
+              {%- for col in ['org', 'course_name', 'competency', 'status', 'assessment', 'rule_label'] %}
+              {%- for f in get_filters(col, remove_filter=True) %}
+              {%- if f.get('op') == 'IN' %}
+              and {{ col }} in {{ clickhouse_where_in(f.get('val')) }}
+              {%- elif f.get('op') == 'NOT IN' %}
+              and {{ col }} not in {{ clickhouse_where_in(f.get('val')) }}
+              {%- elif f.get('op') == '==' %}
+              and {{ col }} in {{ clickhouse_where_in(f.get('val')) }}
+              {%- elif f.get('op') == '!=' %}
+              and {{ col }} not in {{ clickhouse_where_in(f.get('val')) }}
+              {%- endif %}
+              {%- endfor %}
+              {%- endfor %}
+              {%- endraw %}
+      ),
+      bins as (select toInt64(number * 10) as highest_grade_bin_start from numbers(10)),
+      courses as (
+          select distinct course_key
+          from {{ ASPECTS_EVENT_SINK_DATABASE }}.dim_most_recent_competency_criteria final
+          where archived = 0
+      )
+  select
+      bins.highest_grade_bin_start as highest_grade_bin_start,
+      courses.course_key as course_key,
+      concat(
+          toString(bins.highest_grade_bin_start),
+          '–',
+          toString(bins.highest_grade_bin_start + 10)
+      ) as highest_grade_bin,
+      -- A bin with no grade joins nothing: its actor_id is '', not NULL.
+      uniqExactIf((g.actor_id, g.object_id), g.actor_id != '') as graded_learner_assessments,
+      '' as org,
+      '' as course_name,
+      '' as competency,
+      '' as status,
+      '' as assessment,
+      '' as rule_label
+  from bins
+  cross join courses
+  left join
+      grades as g
+      on g.highest_grade_bin_start = bins.highest_grade_bin_start
+      and g.course_key = courses.course_key
+  group by bins.highest_grade_bin_start, courses.course_key
+table_name: competency_grade_distribution
+template_params: {}
+uuid: 651ee3a6-2ed1-52b3-9d72-459ca09f7c3b
+version: 1.0.0

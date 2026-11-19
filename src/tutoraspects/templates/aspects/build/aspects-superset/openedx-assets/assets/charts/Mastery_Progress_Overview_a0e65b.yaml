@@ -1,0 +1,76 @@
+_file_name: Mastery_Progress_Overview_a0e65b.yaml
+cache_timeout: null
+certification_details: null
+certified_by: null
+dataset_uuid: 6012b2ac-11d5-50b0-be49-2f73f91fcfa3
+description: |-
+  Each learner's progress on each competency: one row per learner, competency and course.
+
+  **Columns**
+
+  - **Learner**, **Username**, **Email**: the learner. A learner with no name shows their username, or the first 8 characters of their anonymous id when the platform has no profile for them.
+  - **Competency**: the competency's name.
+  - **Full Competency Path**: where the competency sits in its taxonomy, from the top level down. Empty for top-level competencies.
+  - **Course Name**: the course that assesses the competency. Empty when the learner has a status for the competency but is not enrolled in a course that assesses it; that row shows their status for the competency across all courses.
+  - **Competency Status**: Available, Partially Attempted, Not Demonstrated or Demonstrated, in this course. See Mastery Status Count per Competency, on the Overview tab, for what each status means.
+  - **Assessment Snapshot**: one square per assessment of the competency in this course: green met the mastery rule, red below the rule, grey no result yet. "1 of 2" counts the assessments met. Whether that is enough depends on how the competency combines its assessments (all of them, or any one), so a learner can be Demonstrated with assessments left. Not Applicable when the competency has no assessments of its own in the course, such as a parent competency assessed through its sub-competencies.
+  - **First Attempt**: the earliest of the learner's first scored answer on content tagged with the competency in this course, the first grading of one of its assessments in this course, and the first status shown in this row. Viewing content does not count.
+  - **Mastery Date**: when the learner reached Demonstrated. Empty otherwise.
+  - **Learner Dashboard**: opens the Individual Learner dashboard for the learner.
+
+  **Using the table**
+
+  - Rows are sorted by status, from Available to Demonstrated. Click a column header to sort by that column.
+  - The search box matches any part of a name, username, email or competency, ignoring case. For the other columns it matches the start of the text.
+  - The Status filter narrows the table to the selected statuses.
+params:
+  adhoc_filters: []
+  allow_rearrange_columns: true
+  allow_render_html: true
+  annotation_layers: []
+  color_scheme: aspects_default
+  column_config:
+    first_attempt:
+      d3TimeFormat: '%b %-d, %Y'
+    mastery_date:
+      d3TimeFormat: '%b %-d, %Y'
+  extra_form_data: {}
+  groupby:
+  - name
+  - username
+  - email
+  - competency
+  - competency_path_display
+  - course_name
+  - status_display
+  - assessment_snapshot
+  include_search: true
+  metrics:
+  - first_attempt
+  - mastery_date
+  - aggregate: null
+    column: null
+    expressionType: SQL
+    hasCustomLabel: true
+    label: Learner Dashboard
+    optionName: metric_learner_dashboard_link
+    sqlExpression: |-
+      {% raw %}if(empty(any(ifNull(username, ''))), '', any({{ get_multiple_filtered_dashboard_link('individual-learner', [('username', 'FDZVMcK41')], "'&#8599;'") }})){% endraw %}
+  order_by_cols: []
+  order_desc: false
+  page_length: 10
+  query_mode: aggregate
+  row_limit: 500000
+  server_pagination: true
+  server_page_length: 10
+  show_cell_bars: false
+  table_timestamp_format: '%b %-d, %Y'
+  timeseries_limit_metric: max_status_rank
+  viz_type: table
+query_context: null
+slice_name: Mastery Progress Overview
+tags:
+- original
+uuid: a0e65b39-e03f-5b8c-af91-c08f3c456f96
+version: 1.0.0
+viz_type: table
