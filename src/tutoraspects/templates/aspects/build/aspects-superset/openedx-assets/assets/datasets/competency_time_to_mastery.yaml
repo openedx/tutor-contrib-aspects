@@ -1,0 +1,219 @@
+_file_name: competency_time_to_mastery.yaml
+always_filter_main_dttm: false
+cache_timeout: null
+catalog: null
+columns:
+- advanced_data_type: null
+  column_name: org
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: &id001 {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Organization
+- advanced_data_type: null
+  column_name: course_key
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: *id001
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Course Key
+- advanced_data_type: null
+  column_name: course_name
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: *id001
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Course Name
+- advanced_data_type: null
+  column_name: actor_id
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: *id001
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Actor ID
+- advanced_data_type: null
+  column_name: tag_id
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: *id001
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: Int64
+  verbose_name: Competency ID
+- advanced_data_type: null
+  column_name: competency
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: *id001
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Competency
+- advanced_data_type: null
+  column_name: competency_path
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: *id001
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Competency Path
+- advanced_data_type: null
+  column_name: is_parent
+  datetime_format: null
+  description: '1 for a competency with sub-competencies: core rolls its status up from them'
+  expression: ''
+  extra: *id001
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: UInt8
+  verbose_name: Parent Competency
+- advanced_data_type: null
+  column_name: status
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: *id001
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Competency Status
+- advanced_data_type: null
+  column_name: time_unit
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: *id001
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Time Unit
+- advanced_data_type: null
+  column_name: time_to_mastery
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: *id001
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: Nullable(Float64)
+  verbose_name: Time to Mastery
+- advanced_data_type: null
+  column_name: time_to_mastery_seconds
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: *id001
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: Nullable(Int64)
+  verbose_name: Time to Mastery (seconds)
+currency_code_column: null
+database_uuid: 21174b6c-4d40-4958-8161-d6c3cf5e77b6
+default_endpoint: null
+description: 'Time to mastery of each demonstrated learner x competency x course, in the unit the chart''s time grain picks'
+extra: {}
+fetch_values_predicate: null
+filter_select_enabled: true
+folders: null
+main_dttm_col: null
+metrics:
+- currency: null
+  d3format: null
+  description: null
+  expression: max(time_to_mastery)
+  extra: {}
+  metric_name: time_to_mastery
+  metric_type: null
+  verbose_name: Time to Mastery
+  warning_text: null
+normalize_columns: true
+offset: 0
+params: null
+schema: '{{ DBT_PROFILE_TARGET_DATABASE }}'
+sql: |
+  {% raw -%}
+  {#- Time to Mastery follows the dashboard's Time grain filter, like Competencies
+      Mastered Over Time: Superset passes the chart's time grain as time_grain. A
+      duration has no time axis, so the grain picks the unit instead: under a day ->
+      hours, day -> days, week -> weeks, month and longer -> months (365.25 / 12
+      days). Days when no grain is set. -#}
+  {%- set grain = (time_grain or 'P1D') | string -%}
+  {%- if grain.startswith('PT') %}{% set unit, seconds = 'Hours', 3600 %}
+  {%- elif 'P1W' in grain %}{% set unit, seconds = 'Weeks', 604800 %}
+  {%- elif grain in ('P1M', 'P3M', 'P1Y') %}{% set unit, seconds = 'Months', 2629800 %}
+  {%- else %}{% set unit, seconds = 'Days', 86400 %}
+  {%- endif %}
+  select
+      org,
+      course_key,
+      course_name,
+      actor_id,
+      tag_id,
+      competency,
+      competency_path,
+      is_parent,
+      status,
+      '{{ unit }}' as time_unit,
+      time_to_mastery_seconds / {{ seconds }} as time_to_mastery,
+      time_to_mastery_seconds
+  {%- endraw %}
+  from (
+    {% filter indent(width=4) %}{% include 'openedx-assets/queries/competency_learner_status.sql' %}{% endfilter %}
+  )
+  where mastered_at is not null
+table_name: competency_time_to_mastery
+template_params: {}
+uuid: 0f6dbf75-0b29-5a04-a230-f2b219f95cd4
+version: 1.0.0

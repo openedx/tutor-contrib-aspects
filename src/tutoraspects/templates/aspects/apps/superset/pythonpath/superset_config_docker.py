@@ -103,6 +103,14 @@ EXTRA_CATEGORICAL_COLOR_SCHEMES = [
 "description": 'Aspects color scheme',
 "label": 'Aspects',
 "colors": ['#29A399', '#7B144D', '#F4661F', "#C9CB24", '#9F81CF', '#11406A']
+},
+# One colour: the Demonstrated status colour of the Competency dashboard, for
+# charts that only cover demonstrated competencies (Time to Mastery).
+{
+"id": 'aspects_competency_demonstrated',
+"description": 'Competency Demonstrated status colour',
+"label": 'Aspects Competency Demonstrated',
+"colors": ['{{ COMPETENCY_DASHBOARD.STATUS_COLORS["Demonstrated"] }}']
 }
 ]
 
@@ -138,6 +146,7 @@ def can_view_courses_wrapper(*args, **kwargs):
 
 JINJA_CONTEXT_ADDONS = {
     'can_view_courses': can_view_courses_wrapper,
+    'clickhouse_where_in': clickhouse_where_in,
     'translate_column': translate_column,
     'translate_column_bool': translate_column_bool,
     'get_filtered_dashboard_link': get_filtered_dashboard_link,

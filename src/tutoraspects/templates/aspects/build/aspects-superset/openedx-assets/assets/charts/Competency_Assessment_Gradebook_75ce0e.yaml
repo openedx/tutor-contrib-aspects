@@ -1,0 +1,67 @@
+_file_name: Competency_Assessment_Gradebook_75ce0e.yaml
+cache_timeout: null
+certification_details: null
+certified_by: null
+dataset_uuid: 9532cfbe-f98e-4211-a567-87cc73d27945
+description: |-
+  Each learner's best grade on each competency assessment, and whether it met the mastery rule. Shown when the dashboard is filtered to one course or one competency, or when an assessment is clicked in Assessment Engagement.
+
+  **Layout**
+
+  - One row per learner, with a link to their Individual Learner dashboard.
+  - One column per assessment. An assessment that assesses several competencies has one column per competency, each with its mastery rule.
+
+  **Cells**
+
+  - The percentage is the learner's best grade on the assessment.
+  - **Met**: the grade met the mastery rule.
+  - **Below rule**: the grade was checked against the rule and did not meet it, a 0% included.
+  - **Not available**: the learner has a grade, but its result against the rule is not available. A grade earned before the competency was added to the assessment gets a result once the learner is graded again.
+  - **Not attempted**: the learner has not attempted the assessment. A 0% the platform records automatically for an assessment the learner never opened also shows as Not attempted.
+
+  **Notes**
+
+  - A grade is checked against the rule when the learner is graded, and Met is never taken away afterwards.
+  - Learners are listed by name, so two learners with the same name share a row.
+  - A learner with no name is listed by username, or by the first 8 characters of their anonymous id when the platform has no profile for them.
+  - The gradebook reads at most 50,000 learner and assessment cells; past that, learners are left out.
+params:
+  adhoc_filters: []
+  aggregateFunction: List Unique Values
+  allow_render_html: true
+  annotation_layers: []
+  colOrder: key_a_to_z
+  colSubTotals: false
+  colTotals: false
+  combineMetric: false
+  conditional_formatting: []
+  date_format: smart_date
+  extra_form_data: {}
+  groupbyColumns:
+  - Assessment Name
+  - Competency · Rule
+  groupbyRows:
+  - name
+  - expressionType: SQL
+    label: Link
+    sqlExpression: |-
+      {% raw %}if(empty(ifNull(username, '')), '', {{ get_multiple_filtered_dashboard_link('individual-learner', [('username', 'FDZVMcK41')], "'&#8599;'") }}){% endraw %}
+  metrics:
+  - grade_cell
+  metricsLayout: COLUMNS
+  order_desc: true
+  rowOrder: key_a_to_z
+  rowSubTotals: false
+  rowTotals: false
+  row_limit: 50000
+  temporal_columns_lookup: {}
+  transposePivot: false
+  valueFormat: SMART_NUMBER
+  viz_type: pivot_table_v2
+query_context: null
+slice_name: Competency Assessment Gradebook
+tags:
+- original
+uuid: 75ce0e6d-be1a-4ab0-b443-669bdcbf980b
+version: 1.0.0
+viz_type: pivot_table_v2

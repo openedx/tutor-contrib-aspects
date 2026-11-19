@@ -1,0 +1,47 @@
+_file_name: Time_to_Mastery_c98b98.yaml
+cache_timeout: null
+certification_details: null
+certified_by: null
+dataset_uuid: 0f6dbf75-0b29-5a04-a230-f2b219f95cd4
+description: |-
+  How long learners took to demonstrate each competency, from their first attempt to the date they demonstrated it. Only learners who demonstrated the competency are included.
+
+  **How to read it**
+
+  - One box per competency. The line inside the box is the median learner, the box spans the middle half of the learners (25th to 75th percentile), and the whiskers reach the fastest and the slowest learner.
+  - The unit follows the Time grain filter: Hour or shorter shows hours, Day shows days, Week shows weeks, Month or longer shows months.
+  - Every box uses the Demonstrated colour, since the chart only covers demonstrated competencies.
+
+  **How it is calculated**
+
+  - First attempt is the earliest of the learner's first scored answer to a problem in content tagged with the competency (or one of its sub-competencies) in the course, the first time one of the competency's assessments in the course was graded against its mastery rule, and the first status the learner got for the competency. Viewing content does not count.
+  - Time to mastery is the time from the first attempt to the date the learner reached Demonstrated.
+  - A learner who demonstrated the competency in more than one course counts once, with their longest time.
+  - The Organization, Competency, Course and Status filters apply.
+  - The chart reads at most 50,000 learner and competency pairs.
+params:
+  adhoc_filters: []
+  annotation_layers: []
+  color_scheme: aspects_competency_demonstrated
+  columns:
+  - actor_id
+  date_format: smart_date
+  extra_form_data: {}
+  groupby:
+  - competency
+  metrics:
+  - time_to_mastery
+  number_format: ',.3~r'
+  row_limit: 50000
+  viz_type: box_plot
+  whiskerOptions: Min/max (no outliers)
+  x_ticks_layout: auto
+  y_axis_title: Time to mastery (unit set by Time grain)
+  y_axis_title_margin: 50
+query_context: null
+slice_name: Time to Mastery
+tags:
+- original
+uuid: c98b9889-a5bd-5b9f-9fc9-84a1569fa132
+version: 1.0.0
+viz_type: box_plot

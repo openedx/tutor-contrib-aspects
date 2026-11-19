@@ -1,0 +1,66 @@
+_file_name: Assessment_Engagement_f07a24.yaml
+cache_timeout: null
+certification_details: null
+certified_by: null
+dataset_uuid: 8346d89e-1bf5-4d02-92cb-7ff89a80d296
+description: |-
+  How many enrolled learners attempted each competency assessment, and how well they did. An assessment that assesses several competencies has one row per competency.
+
+  **Columns**
+
+  - **Assessment**: the graded subsection (for example, a quiz or an exam) that assesses the competency.
+  - **Course Name**: the course the assessment belongs to.
+  - **Competency**: the competency the assessment assesses.
+  - **Mastery Rule**: the grade a learner needs on this assessment to meet it for this competency, for example "80% or higher". It is the rule set on the assessment, or otherwise the default rule of its rule profile.
+  - **N Learners Attempted**: currently enrolled learners with a graded attempt on the assessment. The grey text and the bar show them as a share of the learners enrolled in the course. With the Status filter set, the share is of the enrolled learners with those statuses.
+  - **N Learners Not Attempted**: the other enrolled learners, also as a share of the enrolled learners.
+  - **Avg. Best Attempt Grade**: the average of the attempted learners' best grades. The fill shows the average and the dark tick shows the mastery rule. When the average does not meet the rule, the cell turns red and says how: "below rule" for an "or higher" rule, "above rule" for an "or lower" rule. A dash means no learner has attempted the assessment yet.
+  - **Course Dashboard**: opens the Course Dashboard for the course.
+
+  **Notes**
+
+  - A 0% the platform records automatically for an assessment the learner never opened counts as not attempted.
+  - Click an assessment to filter Assessment Grade Distribution and Competency Assessment Gradebook to it.
+  - Rows are sorted by the number of learners who attempted, highest first.
+params:
+  adhoc_filters: []
+  allow_rearrange_columns: true
+  allow_render_html: true
+  annotation_layers: []
+  color_scheme: aspects_default
+  extra_form_data: {}
+  groupby:
+  - assessment
+  - course_name
+  - competency
+  - rule_label
+  include_search: false
+  metrics:
+  - attempted_bar
+  - not_attempted_bar
+  - avg_highest_grade
+  - aggregate: null
+    column: null
+    expressionType: SQL
+    hasCustomLabel: true
+    label: Course Dashboard
+    optionName: metric_course_dashboard_link
+    sqlExpression: |-
+      {% raw %}if(empty(any(ifNull(course_name, ''))), '', any({{ get_multiple_filtered_dashboard_link('course-dashboard', [('course_name', 'IfS-Rd0ZS')], "'&#8599;'") }})){% endraw %}
+  order_by_cols: []
+  order_desc: true
+  page_length: 0
+  query_mode: aggregate
+  row_limit: 10000
+  server_pagination: false
+  show_cell_bars: false
+  table_timestamp_format: smart_date
+  timeseries_limit_metric: learners_attempted
+  viz_type: table
+query_context: null
+slice_name: Assessment Engagement
+tags:
+- original
+uuid: f07a2477-6f31-4759-8891-4c68406e68b8
+version: 1.0.0
+viz_type: table

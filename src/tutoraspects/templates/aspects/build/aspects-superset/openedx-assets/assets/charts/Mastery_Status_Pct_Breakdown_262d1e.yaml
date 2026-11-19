@@ -1,0 +1,57 @@
+_file_name: Mastery_Status_Pct_Breakdown_262d1e.yaml
+cache_timeout: null
+certification_details: null
+certified_by: null
+dataset_uuid: 6012b2ac-11d5-50b0-be49-2f73f91fcfa3
+description: |-
+  The same counts as Mastery Status Count per Competency, shown as shares, so competencies with different numbers of learners can be compared. Each bar adds up to 100%.
+
+  **How it is calculated**
+
+  - Each status's share is its learner count divided by the total of the four status counts for that competency.
+  - A learner with different statuses in two courses counts in each of those statuses, so the shares are of the status counts, not of distinct learners.
+  - See Mastery Status Count per Competency for what each status means.
+  - The Organization, Competency, Course and Status filters apply.
+params:
+  adhoc_filters: []
+  annotation_layers: []
+  color_scheme: aspects_default
+  contributionMode: row
+  extra_form_data: {}
+  label_colors:
+    Available: "{{ COMPETENCY_DASHBOARD.STATUS_COLORS['Available'] }}"
+    Partially Attempted: "{{ COMPETENCY_DASHBOARD.STATUS_COLORS['Partially Attempted'] }}"
+    Not Demonstrated: "{{ COMPETENCY_DASHBOARD.STATUS_COLORS['Not Demonstrated'] }}"
+    Demonstrated: "{{ COMPETENCY_DASHBOARD.STATUS_COLORS['Demonstrated'] }}"
+  groupby: []
+  legendOrientation: top
+  legendType: scroll
+  metrics:
+  - Available
+  - Partially Attempted
+  - Not Demonstrated
+  - Demonstrated
+  orientation: vertical
+  rich_tooltip: true
+  row_limit: 10000
+  show_empty_columns: true
+  show_legend: true
+  truncateXAxis: false
+  truncateYAxis: false
+  truncate_metric: true
+  viz_type: echarts_timeseries_bar
+  xAxisLabelRotation: 45
+  x_axis: competency_label
+  x_axis_sort_series: name
+  x_axis_sort_series_ascending: true
+  y_axis_format: .0%
+  y_axis_title: '% of learners enrolled'
+  y_axis_title_margin: 40
+  y_axis_title_position: Left
+query_context: null
+slice_name: Mastery Status % Breakdown per Competency
+tags:
+- original
+uuid: 262d1ecb-8bab-5d62-addb-0a728fc0b250
+version: 1.0.0
+viz_type: echarts_timeseries_bar
