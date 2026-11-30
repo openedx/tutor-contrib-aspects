@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os.path
-import random
+import secrets
 import string
 import typing as t
 from glob import glob
@@ -455,8 +455,10 @@ hooks.Filters.CONFIG_DEFAULTS.add_items(
 #
 # They will remain unchanged between config saves as usual and the unencrypted
 # passwords will still be able to be printed.
-RALPH_ADMIN_PASSWORD = "".join(random.choice(string.ascii_lowercase) for i in range(36))
-RALPH_LMS_PASSWORD = "".join(random.choice(string.ascii_lowercase) for i in range(36))
+RALPH_ADMIN_PASSWORD = "".join(
+    secrets.choice(string.ascii_lowercase) for i in range(36)
+)
+RALPH_LMS_PASSWORD = "".join(secrets.choice(string.ascii_lowercase) for i in range(36))
 RALPH_ADMIN_HASHED_PASSWORD = bcrypt.hashpw(
     RALPH_ADMIN_PASSWORD.encode(), bcrypt.gensalt()
 ).decode("ascii")
