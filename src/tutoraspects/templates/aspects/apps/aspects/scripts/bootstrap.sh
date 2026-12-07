@@ -44,11 +44,17 @@ fi
 
 cd aspects-dbt
 
-if [ -e "./requirements.txt" ]; then
-  echo "Installing dbt python requirements"
+# aspects-dbt pins its Python requirements in uv.lock. Older versions and some
+# forks list them in requirements.txt instead.
+if [ -e "./uv.lock" ]; then
+  echo "Installing dbt python requirements from uv.lock"
+  uv export --frozen --no-dev --no-emit-project -o /tmp/dbt-requirements.txt
+  uv pip install -r /tmp/dbt-requirements.txt --system
+elif [ -e "./requirements.txt" ]; then
+  echo "Installing dbt python requirements from requirements.txt"
   uv pip install -r ./requirements.txt --system
 else
-  echo "No requirements.txt file found; skipping"
+  echo "No uv.lock or requirements.txt file found; skipping"
 fi
 
 echo "Installing dbt dependencies"
