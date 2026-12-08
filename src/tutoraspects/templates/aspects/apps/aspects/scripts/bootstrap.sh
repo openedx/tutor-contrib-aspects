@@ -48,7 +48,7 @@ cd aspects-dbt
 # forks list them in requirements.txt instead.
 if [ -e "./uv.lock" ]; then
   echo "Installing dbt python requirements from uv.lock"
-  uv export --frozen --no-dev --no-emit-project -o /tmp/dbt-requirements.txt
+  uv export --quiet --frozen --no-dev --no-emit-project -o /tmp/dbt-requirements.txt
   uv pip install -r /tmp/dbt-requirements.txt --system
 elif [ -e "./requirements.txt" ]; then
   echo "Installing dbt python requirements from requirements.txt"
