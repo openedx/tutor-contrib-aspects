@@ -1,0 +1,649 @@
+_file_name: Competency_Dashboard.yaml
+_roles:
+- '{{ SUPERSET_ROLES_MAPPING.instructor }}'
+certification_details: null
+certified_by: null
+css: |-
+  /* Chart descriptions: Superset takes the open description's height out of the
+     chart's, so a description taller than the chart leaves it no room and runs
+     over the title. Cap it and let it scroll. */
+  .slice_description {
+    max-height: 160px;
+    overflow-y: auto;
+  }
+  /* Competency Assessment Gradebook (pivot table), found by the colour of the
+     "Rule:" labels in its column headers (COMPETENCY_DASHBOARD.GRADEBOOK_TABLE):
+     the chart's id on the page differs between installs. The placeholder row
+     has no headers, so these rules don't apply to it. */
+  {{ COMPETENCY_DASHBOARD.GRADEBOOK_TABLE }} th,
+  {{ COMPETENCY_DASHBOARD.GRADEBOOK_TABLE }} td {
+    border-color: #E6E9EE;
+    vertical-align: middle;
+  }
+  /* The pivot's metric level ("Metric / Best attempt"): collapsed, not removed,
+     because the corner cell spans the header rows. */
+  {{ COMPETENCY_DASHBOARD.GRADEBOOK_TABLE }} thead tr:first-child th:is(.pvtAxisLabel, .pvtColLabel) {
+    font-size: 0;
+    line-height: 0;
+    height: 0;
+    padding: 0;
+    border: 0;
+  }
+  /* Labels of the two header rows ("Assessment Name", "Competency · Rule"), shown in the
+     corner so users can tell which row is which. */
+  {{ COMPETENCY_DASHBOARD.GRADEBOOK_TABLE }} thead tr:not(:first-child):not(:last-child) th.pvtAxisLabel {
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+    padding: 4px 8px;
+  }
+  {{ COMPETENCY_DASHBOARD.GRADEBOOK_TABLE }} thead th.pvtTotalLabel {
+    font-size: 0;
+    padding: 0;
+  }
+  {{ COMPETENCY_DASHBOARD.GRADEBOOK_TABLE }} thead tr:last-child th.pvtAxisLabel {
+    vertical-align: bottom;
+    font-size: 13px;
+  }
+  /* Keep the row columns (learner, link) and the header-label column ("Assessment Name",
+     "Competency · Rule") as narrow as their text. The table fills the chart's width, and
+     without this the browser hands the spare width to the label column; 1% makes those
+     columns shrink to their content so the assessment columns get the rest. */
+  {{ COMPETENCY_DASHBOARD.GRADEBOOK_TABLE }} th.pvtAxisLabel,
+  {{ COMPETENCY_DASHBOARD.GRADEBOOK_TABLE }} tbody th.pvtRowLabel {
+    width: 1%;
+    white-space: nowrap;
+  }
+  /* The learner row column is the dataset's name column, so clicking a learner
+     cross-filters the other charts; the pivot heads it with the raw column name, so
+     show "Learner" instead. */
+  {{ COMPETENCY_DASHBOARD.GRADEBOOK_TABLE }} thead tr:last-child th.pvtAxisLabel:first-child {
+    font-size: 0;
+  }
+  {{ COMPETENCY_DASHBOARD.GRADEBOOK_TABLE }} thead tr:last-child th.pvtAxisLabel:first-child::after {
+    content: "Learner";
+    font-size: 13px;
+  }
+  /* Hide the sort arrows: they crowd the "Rule:" labels. Clicking a header still sorts. */
+  {{ COMPETENCY_DASHBOARD.GRADEBOOK_TABLE }} thead span[role="columnheader"] svg {
+    display: none;
+  }
+  /* Assessment names: the header's top level, with a divider between assessments. */
+  {{ COMPETENCY_DASHBOARD.GRADEBOOK_TABLE }} thead tr:nth-child(2) th.pvtColLabel {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 8px 6px;
+    border-left: 2px solid #CBD2DB;
+  }
+  {{ COMPETENCY_DASHBOARD.GRADEBOOK_TABLE }} thead tr:nth-child(3) th.pvtColLabel {
+    padding: 4px 8px 8px;
+    vertical-align: top;
+    border-bottom: 2px solid #CBD2DB;
+  }
+  /* Body: no vertical lines, a quiet row hover, learner names centred on their chips. */
+  {{ COMPETENCY_DASHBOARD.GRADEBOOK_TABLE }} tbody td,
+  {{ COMPETENCY_DASHBOARD.GRADEBOOK_TABLE }} tbody th {
+    border-left-color: transparent;
+    border-right-color: transparent;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+  {{ COMPETENCY_DASHBOARD.GRADEBOOK_TABLE }} tbody tr:hover td,
+  {{ COMPETENCY_DASHBOARD.GRADEBOOK_TABLE }} tbody tr:hover th {
+    background: #F5F7FA;
+  }
+dashboard_title: Competency Dashboard
+description: null
+metadata:
+  chart_configuration: {}
+  color_scheme: ''
+  color_scheme_domain: []
+  cross_filters_enabled: true
+  expanded_slices: {}
+  global_chart_configuration:
+    chartsInScope:
+    - 9001
+    - 9002
+    - 9003
+    - 9007
+    - 9011
+    - 9012
+    - 9013
+    - 9014
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+  label_colors:
+    Available: "{{ COMPETENCY_DASHBOARD.STATUS_COLORS['Available'] }}"
+    Partially Attempted: "{{ COMPETENCY_DASHBOARD.STATUS_COLORS['Partially Attempted'] }}"
+    Not Demonstrated: "{{ COMPETENCY_DASHBOARD.STATUS_COLORS['Not Demonstrated'] }}"
+    Demonstrated: "{{ COMPETENCY_DASHBOARD.STATUS_COLORS['Demonstrated'] }}"
+  native_filter_configuration:
+  - cascadeParentIds: []
+    chartsInScope:
+    - 9001
+    - 9002
+    - 9003
+    - 9007
+    - 9011
+    - 9012
+    - 9013
+    - 9014
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-competency-org
+    name: Organization
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+    tabsInScope: []
+    targets:
+    - column:
+        name: org
+      datasetUuid: 6012b2ac-11d5-50b0-be49-2f73f91fcfa3
+    type: NATIVE_FILTER
+  - cascadeParentIds: []
+    chartsInScope:
+    - 9001
+    - 9002
+    - 9003
+    - 9007
+    - 9011
+    - 9012
+    - 9013
+    - 9014
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-competency-competency
+    name: Competency
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+    tabsInScope: []
+    targets:
+    - column:
+        name: competency
+      datasetUuid: 6012b2ac-11d5-50b0-be49-2f73f91fcfa3
+    type: NATIVE_FILTER
+  - cascadeParentIds: []
+    chartsInScope:
+    - 9001
+    - 9002
+    - 9003
+    - 9007
+    - 9011
+    - 9012
+    - 9013
+    - 9014
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-competency-course
+    name: Course
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+    tabsInScope: []
+    targets:
+    - column:
+        name: course_name
+      datasetUuid: 6012b2ac-11d5-50b0-be49-2f73f91fcfa3
+    type: NATIVE_FILTER
+  - cascadeParentIds: []
+    chartsInScope:
+    - 9001
+    - 9002
+    - 9003
+    - 9007
+    - 9011
+    - 9012
+    - 9013
+    - 9014
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: false
+      sortAscending: true
+      sortMetric: max_status_rank
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-competency-status
+    name: Status
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+    tabsInScope: []
+    targets:
+    - column:
+        name: status
+      datasetUuid: 6012b2ac-11d5-50b0-be49-2f73f91fcfa3
+    type: NATIVE_FILTER
+  - cascadeParentIds: []
+    chartsInScope:
+    - 9003
+    - 9007
+    controlValues: {}
+    defaultDataMask:
+      extraFormData:
+        time_grain_sqla: P1D
+      filterState:
+        label: Day
+        value:
+        - P1D
+      ownState: {}
+    description: 'Applies to the Mastery Details section. Competencies Mastered Over Time: the period each point covers. Time to Mastery: the unit of time to mastery (Hour and shorter: hours, Day: days, Week: weeks, Month and longer: months).'
+    filterType: filter_timegrain
+    id: NATIVE_FILTER-competency-time_grain
+    name: Time grain
+    scope:
+      excluded:
+      - 9001
+      - 9002
+      - 9011
+      - 9012
+      - 9013
+      - 9014
+      rootPath:
+      - ROOT_ID
+    tabsInScope: []
+    targets:
+    - datasetUuid: 6012b2ac-11d5-50b0-be49-2f73f91fcfa3
+    type: NATIVE_FILTER
+  refresh_frequency: 0
+  shared_label_colors: {}
+  timed_refresh_immune_slices: []
+position:
+  CHART-competency-count:
+    children: []
+    id: CHART-competency-count
+    meta:
+      chartId: 9001
+      height: 60
+      sliceName: Mastery Status Count per Competency
+      uuid: 922596da-00fc-5c41-8798-1dc7cd90b283
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-overview
+    - ROW-competency-s1
+    type: CHART
+  CHART-competency-over_time_day:
+    children: []
+    id: CHART-competency-over_time_day
+    meta:
+      chartId: 9003
+      height: 60
+      sliceName: Competencies Mastered Over Time
+      uuid: eb0f8ab3-bc9e-5a24-8e7a-7c8c737fc874
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-overview
+    - ROW-competency-s2
+    - COLUMN-competency-over_time
+    type: CHART
+  CHART-competency-pct:
+    children: []
+    id: CHART-competency-pct
+    meta:
+      chartId: 9002
+      height: 60
+      sliceName: Mastery Status % Breakdown per Competency
+      uuid: 262d1ecb-8bab-5d62-addb-0a728fc0b250
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-overview
+    - ROW-competency-s1
+    type: CHART
+  CHART-competency-time_to_days:
+    children: []
+    id: CHART-competency-time_to_days
+    meta:
+      chartId: 9007
+      height: 60
+      sliceName: Time to Mastery
+      uuid: c98b9889-a5bd-5b9f-9fc9-84a1569fa132
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-overview
+    - ROW-competency-s2
+    - COLUMN-competency-time_to
+    type: CHART
+  COLUMN-competency-over_time:
+    children:
+    - CHART-competency-over_time_day
+    id: COLUMN-competency-over_time
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-overview
+    - ROW-competency-s2
+    type: COLUMN
+  COLUMN-competency-time_to:
+    children:
+    - CHART-competency-time_to_days
+    id: COLUMN-competency-time_to
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-overview
+    - ROW-competency-s2
+    type: COLUMN
+  DASHBOARD_VERSION_KEY: v2
+  GRID_ID:
+    children:
+    - TABS-competency-main
+    id: GRID_ID
+    parents:
+    - ROOT_ID
+    type: GRID
+  HEADER-competency-s1:
+    children: []
+    id: HEADER-competency-s1
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      headerSize: MEDIUM_HEADER
+      text: Mastery Status
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-overview
+    type: HEADER
+  HEADER-competency-s2:
+    children: []
+    id: HEADER-competency-s2
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      headerSize: MEDIUM_HEADER
+      text: Mastery Details
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-overview
+    type: HEADER
+  HEADER_ID:
+    id: HEADER_ID
+    meta:
+      text: Competency Dashboard
+    type: HEADER
+  ROOT_ID:
+    children:
+    - GRID_ID
+    id: ROOT_ID
+    type: ROOT
+  ROW-competency-s1:
+    children:
+    - CHART-competency-count
+    - CHART-competency-pct
+    id: ROW-competency-s1
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-overview
+    type: ROW
+  ROW-competency-s2:
+    children:
+    - COLUMN-competency-over_time
+    - COLUMN-competency-time_to
+    id: ROW-competency-s2
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-overview
+    type: ROW
+  TAB-competency-overview:
+    children:
+    - HEADER-competency-s1
+    - ROW-competency-s1
+    - HEADER-competency-s2
+    - ROW-competency-s2
+    id: TAB-competency-overview
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Overview
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    type: TAB
+  TABS-competency-main:
+    children:
+    - TAB-competency-overview
+    - TAB-competency-learner
+    id: TABS-competency-main
+    meta: {}
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: TABS
+  CHART-competency-progress:
+    children: []
+    id: CHART-competency-progress
+    meta:
+      chartId: 9011
+      height: 80
+      sliceName: Mastery Progress Overview
+      uuid: a0e65b39-e03f-5b8c-af91-c08f3c456f96
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-learner
+    - ROW-competency-s4_1
+    type: CHART
+  HEADER-competency-s3:
+    children: []
+    id: HEADER-competency-s3
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      headerSize: MEDIUM_HEADER
+      text: Assessment Overview
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-learner
+    type: HEADER
+  HEADER-competency-s4:
+    children: []
+    id: HEADER-competency-s4
+    meta:
+      background: BACKGROUND_TRANSPARENT
+      headerSize: MEDIUM_HEADER
+      text: Individual Learner Mastery
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-learner
+    type: HEADER
+  CHART-competency-engagement:
+    children: []
+    id: CHART-competency-engagement
+    meta:
+      chartId: 9013
+      height: 70
+      sliceName: Assessment Engagement
+      uuid: f07a2477-6f31-4759-8891-4c68406e68b8
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-learner
+    - ROW-competency-s3_2
+    type: CHART
+  CHART-competency-grade_distribution:
+    children: []
+    id: CHART-competency-grade_distribution
+    meta:
+      chartId: 9012
+      height: 60
+      sliceName: Assessment Grade Distribution
+      uuid: 961bc3ca-a46c-4189-bbd0-a76cbc0a8718
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-learner
+    - ROW-competency-s3_1
+    type: CHART
+  CHART-competency-gradebook:
+    children: []
+    id: CHART-competency-gradebook
+    meta:
+      chartId: 9014
+      height: 80
+      sliceName: Competency Assessment Gradebook
+      uuid: 75ce0e6d-be1a-4ab0-b443-669bdcbf980b
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-learner
+    - ROW-competency-s4_2
+    type: CHART
+  ROW-competency-s3_1:
+    children:
+    - CHART-competency-grade_distribution
+    id: ROW-competency-s3_1
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-learner
+    type: ROW
+  ROW-competency-s3_2:
+    children:
+    - CHART-competency-engagement
+    id: ROW-competency-s3_2
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-learner
+    type: ROW
+  ROW-competency-s4_1:
+    children:
+    - CHART-competency-progress
+    id: ROW-competency-s4_1
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-learner
+    type: ROW
+  ROW-competency-s4_2:
+    children:
+    - CHART-competency-gradebook
+    id: ROW-competency-s4_2
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    - TAB-competency-learner
+    type: ROW
+  TAB-competency-learner:
+    children:
+    - HEADER-competency-s3
+    - ROW-competency-s3_1
+    - ROW-competency-s3_2
+    - HEADER-competency-s4
+    - ROW-competency-s4_1
+    - ROW-competency-s4_2
+    id: TAB-competency-learner
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Learner Assessment
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-competency-main
+    type: TAB
+published: true
+slug: competency-dashboard
+tags:
+- original
+theme_uuid: null
+uuid: 56b1462d-1981-4979-b524-673886cc805f
+version: 1.0.0

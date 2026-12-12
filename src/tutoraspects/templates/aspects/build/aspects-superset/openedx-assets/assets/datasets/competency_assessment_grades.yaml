@@ -1,0 +1,424 @@
+_file_name: competency_assessment_grades.yaml
+always_filter_main_dttm: false
+cache_timeout: null
+catalog: null
+columns:
+- advanced_data_type: null
+  column_name: org
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Organization
+- advanced_data_type: null
+  column_name: course_key
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Course Key
+- advanced_data_type: null
+  column_name: course_name
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Course Name
+- advanced_data_type: null
+  column_name: competency
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Competency
+- advanced_data_type: null
+  column_name: status
+  datetime_format: null
+  description: 'The competency status the learner''s row shows in competency_learner_status for this course'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Competency Status
+- advanced_data_type: null
+  column_name: name
+  datetime_format: null
+  description: 'The learner''s name; the username, or the first 8 characters of the actor id, when the event sink has no name'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Learner
+- advanced_data_type: null
+  column_name: username
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Username
+- advanced_data_type: null
+  column_name: email
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Email
+- advanced_data_type: null
+  column_name: actor_id
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Actor ID
+- advanced_data_type: null
+  column_name: criterion_status
+  datetime_format: null
+  description: 'Core''s result for the assessment: Met, Below rule, Not available (a counted grade but no core status yet) or Not attempted'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Assessment Status
+- advanced_data_type: null
+  column_name: criterion_id
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: Int64
+  verbose_name: Criterion ID
+- advanced_data_type: null
+  column_name: tag_id
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: Int64
+  verbose_name: Competency ID
+- advanced_data_type: null
+  column_name: competency_path
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Competency Path
+- advanced_data_type: null
+  column_name: object_id
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Assessment Key
+- advanced_data_type: null
+  column_name: assessment
+  datetime_format: null
+  description: 'The subsection name; the first 8 characters of its block id while dim_course_blocks does not have it yet'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Assessment
+- advanced_data_type: null
+  column_name: rule_label
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Mastery Rule
+- advanced_data_type: null
+  column_name: rule_op
+  datetime_format: null
+  description: 'The Grade rule''s comparison: gte, lte or eq. Empty for other rule types'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Mastery Rule Comparison
+- advanced_data_type: null
+  column_name: rule_value
+  datetime_format: null
+  description: 'The Grade rule threshold, as a fraction. 0 for other rule types'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: Float64
+  verbose_name: Mastery Rule Threshold
+- advanced_data_type: null
+  column_name: has_counted_grade
+  datetime_format: null
+  description: 'The learner has an xAPI subsection grade that core judged, or one above 0. A 0 grade without a core status is a forced regrade of an unattempted subsection, so it does not count'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: Bool
+  verbose_name: Has Counted Grade
+- advanced_data_type: null
+  column_name: highest_grade
+  datetime_format: null
+  description: 'The highest of the learner''s xAPI grades on the subsection, as a fraction; NULL without a counted grade'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: Nullable(Float64)
+  verbose_name: Highest Grade
+- advanced_data_type: null
+  column_name: latest_grade
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: Nullable(Float64)
+  verbose_name: Latest Grade
+- advanced_data_type: null
+  column_name: has_criterion_status
+  datetime_format: null
+  description: 'Core has judged the learner on this assessment'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: UInt8
+  verbose_name: Has Assessment Result
+- advanced_data_type: null
+  column_name: highest_grade_bin_start
+  datetime_format: null
+  description: 'Lower bound of the highest grade''s 10-point bin: 0, 10, ... 90'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: Nullable(Int64)
+  verbose_name: Grade Bin Start
+- advanced_data_type: null
+  column_name: attempted
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: Bool
+  verbose_name: Attempted
+- advanced_data_type: null
+  column_name: met
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: Bool
+  verbose_name: Met
+currency_code_column: null
+database_uuid: 21174b6c-4d40-4958-8161-d6c3cf5e77b6
+default_endpoint: null
+description: 'One row per enrolled learner x live competency criterion (assessment x competency): core''s result, the highest and latest xAPI subsection grade, and the learner''s competency status in the course'
+extra: {}
+fetch_values_predicate: null
+filter_select_enabled: true
+folders: null
+main_dttm_col: null
+metrics:
+- currency: null
+  d3format: null
+  description: 'Attempted learners and their share of the enrolled learners, which is also the bar. HTML, so the table must render HTML; a hidden number at the start sorts it'
+  expression: |-
+    {{ COMPETENCY_DASHBOARD.share_bar(
+        "uniqExactIf(actor_id, attempted)",
+        COMPETENCY_DASHBOARD.TEXT_COLOR,
+        COMPETENCY_DASHBOARD.ATTEMPTED_BAR_COLOR,
+    ) | indent(4) }}
+  extra: {}
+  metric_name: attempted_bar
+  metric_type: null
+  verbose_name: N Learners Attempted
+  warning_text: null
+- currency: null
+  d3format: null
+  description: 'Enrolled learners who have not attempted, and their share of the enrolled learners, which is also the bar. HTML, so the table must render HTML; a hidden number at the start sorts it'
+  expression: |-
+    {{ COMPETENCY_DASHBOARD.share_bar(
+        "uniqExactIf(actor_id, not attempted)",
+        COMPETENCY_DASHBOARD.RESULT_COLORS["neutral_text"],
+        COMPETENCY_DASHBOARD.NOT_ATTEMPTED_BAR_COLOR,
+    ) | indent(4) }}
+  extra: {}
+  metric_name: not_attempted_bar
+  metric_type: null
+  verbose_name: N Learners Not Attempted
+  warning_text: null
+- currency: null
+  d3format: null
+  description: 'Learner x assessment pairs with a counted grade; an assessment for several competencies counts once'
+  expression: 'uniqExactIf((actor_id, object_id), has_counted_grade)'
+  extra: {}
+  metric_name: graded_learner_assessments
+  metric_type: null
+  verbose_name: Graded Learner-Assessments
+  warning_text: null
+- currency: null
+  d3format: null
+  description: 'The number behind attempted_bar, to sort by'
+  expression: 'uniqExactIf(actor_id, attempted)'
+  extra: {}
+  metric_name: learners_attempted
+  metric_type: null
+  verbose_name: N Learners Attempted (number)
+  warning_text: null
+- currency: null
+  d3format: null
+  description: 'The number behind not_attempted_bar, to sort by'
+  expression: 'uniqExactIf(actor_id, not attempted)'
+  extra: {}
+  metric_name: learners_not_attempted
+  metric_type: null
+  verbose_name: N Learners Not Attempted (number)
+  warning_text: null
+- currency: null
+  d3format: null
+  description: 'Average of the learners'' counted highest grades, against the mastery rule: the fill is the average, the dark tick the rule threshold. Failing the rule makes the cell red and bold, with how it fails ("below rule" for an "or higher" rule). Rules other than Grade get no tick and no verdict. HTML, so the table must render HTML; a hidden number at the start sorts it, -1 for no grade'
+  expression: |-
+    {{ COMPETENCY_DASHBOARD.average_grade_bar() | indent(4) }}
+  extra: {}
+  metric_name: avg_highest_grade
+  metric_type: null
+  verbose_name: Avg. Best Attempt Grade
+  warning_text: null
+- currency: null
+  d3format: null
+  description: null
+  expression: 'count(*)'
+  extra: {}
+  metric_name: count
+  metric_type: null
+  verbose_name: COUNT(*)
+  warning_text: null
+normalize_columns: true
+offset: 0
+params: null
+schema: '{{ DBT_PROFILE_TARGET_DATABASE }}'
+sql: |
+  {% filter indent(width=2) %}{% include 'openedx-assets/queries/competency_assessment_grades.sql' %}{% endfilter %}
+table_name: competency_assessment_grades
+template_params: {}
+uuid: 8346d89e-1bf5-4d02-92cb-7ff89a80d296
+version: 1.0.0

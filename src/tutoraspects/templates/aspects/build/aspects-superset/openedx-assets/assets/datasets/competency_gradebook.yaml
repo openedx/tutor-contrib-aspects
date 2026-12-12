@@ -1,0 +1,324 @@
+_file_name: competency_gradebook.yaml
+always_filter_main_dttm: false
+cache_timeout: null
+catalog: null
+columns:
+- advanced_data_type: null
+  column_name: Assessment Name
+  datetime_format: null
+  description: 'The assessment (subsection) name, for the column header. Named so the pivot labels its header row Assessment Name'
+  expression: ''
+  extra: {}
+  filterable: false
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Assessment Name
+- advanced_data_type: null
+  column_name: Competency · Rule
+  datetime_format: null
+  description: 'Column header: the competency as a chip and the mastery rule under it, as HTML. Not named Competency: Superset compares column names without case, and the dataset already has competency. The dashboard CSS finds the gradebook by the rule label''s colour (COMPETENCY_DASHBOARD.RULE_LABEL_COLOR)'
+  expression: ''
+  extra: {}
+  filterable: false
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Competency · Rule
+- advanced_data_type: null
+  column_name: org
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Organization
+- advanced_data_type: null
+  column_name: course_key
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Course Key
+- advanced_data_type: null
+  column_name: course_name
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Course Name
+- advanced_data_type: null
+  column_name: competency
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Competency
+- advanced_data_type: null
+  column_name: assessment
+  datetime_format: null
+  description: 'The assessment (subsection) name, with < and > escaped like every name in these datasets: the cross-filter from Assessment Engagement filters on it'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Assessment
+- advanced_data_type: null
+  column_name: status
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Competency Status
+- advanced_data_type: null
+  column_name: name
+  datetime_format: null
+  description: 'The learner''s name, or the placeholder row''s instructions when the gradebook is not filtered enough to render'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Learner
+- advanced_data_type: null
+  column_name: username
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Username
+- advanced_data_type: null
+  column_name: email
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Email
+- advanced_data_type: null
+  column_name: actor_id
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Actor ID
+- advanced_data_type: null
+  column_name: grade_cell_html
+  datetime_format: null
+  description: 'The learner''s highest grade and core''s result as a chip, as HTML. Empty in the placeholder row'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Grade Cell
+- advanced_data_type: null
+  column_name: criterion_status
+  datetime_format: null
+  description: 'Core''s result for the assessment: Met, Below rule, Not available or Not attempted; Notice in the placeholder row'
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: String
+  verbose_name: Assessment Status
+- advanced_data_type: null
+  column_name: highest_grade
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: Nullable(Float64)
+  verbose_name: Highest Grade
+- advanced_data_type: null
+  column_name: rule_value
+  datetime_format: null
+  description: null
+  expression: ''
+  extra: {}
+  filterable: true
+  groupby: true
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: Nullable(Float64)
+  verbose_name: Mastery Rule Threshold
+currency_code_column: null
+database_uuid: 21174b6c-4d40-4958-8161-d6c3cf5e77b6
+default_endpoint: null
+description: 'competency_assessment_grades for the gradebook, when exactly one course, competency or assessment is selected; otherwise a placeholder row with instructions'
+extra: {}
+fetch_values_predicate: null
+filter_select_enabled: true
+folders: null
+main_dttm_col: null
+metrics:
+- currency: null
+  d3format: null
+  description: 'The row''s grade_cell_html: one learner x assessment per cell. HTML, so the pivot must render HTML'
+  expression: any(grade_cell_html)
+  extra: {}
+  metric_name: grade_cell
+  metric_type: null
+  verbose_name: Best attempt
+  warning_text: null
+normalize_columns: true
+offset: 0
+params: null
+schema: '{{ DBT_PROFILE_TARGET_DATABASE }}'
+sql: |
+  {% raw -%}
+  {#- Superset: render the gradebook only for one course, competency or assessment.
+      Unfiltered, the pivot would hold every learner x assessment of every course. -#}
+  {%- set orgs = filter_values('org') -%}
+  {%- set courses = filter_values('course_name') -%}
+  {%- set competencies = filter_values('competency') -%}
+  {%- set statuses = filter_values('status') -%}
+  {%- set assessments = filter_values('assessment') -%}
+  {#- A learner cross-filter on name would also drop the placeholder row, whose name is
+      the instructions: take it out of the outer query and apply it to the real rows. -#}
+  {%- set name_filters = get_filters('name', remove_filter=True) -%}
+  {%- if courses | length == 1 or competencies | length == 1 or assessments | length == 1 %}
+  {#- Tutor renders the query between these raw blocks: it is the real rows' branch. -#}
+  {%- endraw %}
+  select
+      org,
+      course_key,
+      course_name,
+      competency,
+      status,
+      name,
+      username,
+      email,
+      actor_id,
+      assessment,
+      criterion_status,
+      highest_grade,
+      rule_value,
+      {{ COMPETENCY_DASHBOARD.grade_chip("criterion_status", "highest_grade") | indent(6) }} as grade_cell_html,
+      assessment as `Assessment Name`,
+      concat(
+          '<span style="display:inline-block;padding:0 7px;line-height:18px;border:1px solid #CBD2DB;border-radius:4px;background:#F3F5F8;font-weight:400;white-space:nowrap">',
+          competency,
+          '</span><br><span style="display:inline-block;margin-top:4px;color:{{ COMPETENCY_DASHBOARD.RULE_LABEL_COLOR }};text-decoration:underline;font-weight:400;white-space:nowrap">Rule: ',
+          rule_label,
+          '</span>'
+      ) as `Competency · Rule`
+  from (
+    {% filter indent(width=4) %}{% include 'openedx-assets/queries/competency_assessment_grades.sql' %}{% endfilter %}
+  )
+  where 1 = 1
+  {% raw -%}
+  {%- for f in name_filters %}
+  {%- if f.get('op') == 'IN' %}
+  and name in {{ clickhouse_where_in(f.get('val')) }}
+  {%- elif f.get('op') == 'NOT IN' %}
+  and name not in {{ clickhouse_where_in(f.get('val')) }}
+  {%- elif f.get('op') == '==' %}
+  and name in {{ clickhouse_where_in(f.get('val')) }}
+  {%- elif f.get('op') == '!=' %}
+  and name not in {{ clickhouse_where_in(f.get('val')) }}
+  {%- endif %}
+  {%- endfor %}
+  {%- else %}
+  {#- The placeholder: one row per course with live criteria, so row-level security
+      (course_key IN the user's courses) keeps it for course staff. Each selected
+      filter value is repeated into the row, so Superset's own filters keep it too. -#}
+  select
+      {% if orgs %}arrayJoin(array{{ clickhouse_where_in(orgs) }}){% else %}''{% endif %} as org,
+      course_key,
+      {% if courses %}arrayJoin(array{{ clickhouse_where_in(courses) }}){% else %}''{% endif %} as course_name,
+      {% if competencies %}arrayJoin(array{{ clickhouse_where_in(competencies) }}){% else %}''{% endif %} as competency,
+      {% if statuses %}arrayJoin(array{{ clickhouse_where_in(statuses) }}){% else %}''{% endif %} as status,
+      'The gradebook only renders if a course, competency or assessment filter has been applied: pick one course or one competency in the filters panel, or click an assessment in Assessment Engagement.' as name,
+      '' as username,
+      '' as email,
+      '' as actor_id,
+      {% if assessments %}arrayJoin(array{{ clickhouse_where_in(assessments) }}){% else %}''{% endif %} as assessment,
+      'Notice' as criterion_status,
+      cast(null, 'Nullable(Float64)') as highest_grade,
+      cast(null, 'Nullable(Float64)') as rule_value,
+      '' as grade_cell_html,
+      '' as `Assessment Name`,
+      '' as `Competency · Rule`
+  {%- endraw %}
+  from (
+      select distinct course_key
+      from {{ ASPECTS_EVENT_SINK_DATABASE }}.dim_most_recent_competency_criteria final
+      where archived = 0
+  )
+  {% raw -%}
+  {%- endif %}
+  {%- endraw %}
+table_name: competency_gradebook
+template_params: {}
+uuid: 9532cfbe-f98e-4211-a567-87cc73d27945
+version: 1.0.0
