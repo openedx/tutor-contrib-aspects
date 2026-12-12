@@ -444,8 +444,10 @@ hooks.Filters.CONFIG_DEFAULTS.add_items(
         # DBT_PROFILE_* settings get passed into the dbt_profile.yml file.
         # For now we are pulling this from github, which should allow maximum
         # flexibility for forking, running branches, specific versions, etc.
-        ("DBT_REPOSITORY", "https://github.com/openedx/aspects-dbt"),
-        ("DBT_BRANCH", "v9.1.0"),
+        # TEMP: aspects-dbt#188 and #191, back to openedx/aspects-dbt and the
+        # release that contains them before merge.
+        ("DBT_REPOSITORY", "https://github.com/eduNEXT/aspects-dbt"),
+        ("DBT_BRANCH", "fmo/v10-preview"),
         ("DBT_SSH_KEY", ""),
         ("DBT_STATE_DIR", "/app/aspects-dbt/state"),
         ("DBT_PROFILES_DIR", "/app/aspects/dbt/"),
