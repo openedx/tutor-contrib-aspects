@@ -2,7 +2,7 @@
 
 set -eo pipefail
 
-if [ -z "${DBT_SSH_KEY+x}" ]
+if [ -n "${DBT_SSH_KEY:-}" ]
 then
   mkdir -p /root/.ssh
   echo "${DBT_SSH_KEY}" | tr -d '\r' > /root/.ssh/id_rsa
