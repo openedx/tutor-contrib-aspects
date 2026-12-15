@@ -1,0 +1,56 @@
+_file_name: Competencies_Mastered_Over_Time_eb0f8a.yaml
+cache_timeout: null
+certification_details: null
+certified_by: null
+dataset_uuid: 6012b2ac-11d5-50b0-be49-2f73f91fcfa3
+description: |-
+  The running total of competencies demonstrated by learners, by the date each one was demonstrated.
+
+  **How it is calculated**
+
+  - Each point adds the competencies demonstrated in that period to the total so far. The Time grain filter sets the period: day, week, month, and so on.
+  - One learner demonstrating one competency in one course adds 1. The same learner demonstrating the same competency in a second course adds another 1.
+  - A parent competency demonstrated through its sub-competencies adds 1 for each course that assesses it, on the date it was demonstrated.
+  - The date is when the learner reached Demonstrated.
+  - The Organization, Competency, Course and Status filters apply. Drag across the chart to zoom into a period.
+  - The chart reads at most 50,000 periods; with a very fine Time grain over a long range, later periods are left out.
+params:
+  adhoc_filters:
+  - clause: WHERE
+    comparator: No filter
+    expressionType: SIMPLE
+    operator: TEMPORAL_RANGE
+    subject: mastered_at
+  - clause: WHERE
+    expressionType: SQL
+    sqlExpression: mastered_at is not null
+  annotation_layers: []
+  color_scheme: aspects_default
+  extra_form_data: {}
+  groupby: []
+  markerEnabled: true
+  markerSize: 6
+  metrics:
+  - competencies_mastered
+  opacity: 0.2
+  rich_tooltip: true
+  rolling_type: cumsum
+  row_limit: 50000
+  seriesType: line
+  show_legend: false
+  time_grain_sqla: P1D
+  viz_type: echarts_area
+  x_axis: mastered_at
+  x_axis_time_format: smart_date
+  y_axis_format: SMART_NUMBER
+  y_axis_title: Competencies mastered
+  y_axis_title_margin: 40
+  y_axis_title_position: Left
+  zoomable: true
+query_context: null
+slice_name: Competencies Mastered Over Time
+tags:
+- original
+uuid: eb0f8ab3-bc9e-5a24-8e7a-7c8c737fc874
+version: 1.0.0
+viz_type: echarts_area

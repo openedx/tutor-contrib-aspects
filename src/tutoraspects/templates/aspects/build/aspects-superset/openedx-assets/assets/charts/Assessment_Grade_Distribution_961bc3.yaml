@@ -1,0 +1,48 @@
+_file_name: Assessment_Grade_Distribution_961bc3.yaml
+cache_timeout: null
+certification_details: null
+certified_by: null
+dataset_uuid: 651ee3a6-2ed1-52b3-9d72-459ca09f7c3b
+description: |-
+  How learners' best grades on competency assessments are spread, in 10-point bands. If a learner attempted an assessment several times, only their best grade counts.
+
+  **How it is calculated**
+
+  - Assessments are the graded subsections (for example, a quiz or an exam) used to assess a competency.
+  - The grade is the learner's best score on the subsection: points earned over points possible across its problems.
+  - Each bar counts learner-assessment pairs: a learner graded on three assessments counts once in the band of each grade. An assessment that assesses several competencies counts once.
+  - Bands are 10 points wide: 70–80 holds grades from 70% to 79.9%, and a perfect 100% falls in 90–100. Empty bands stay on the chart at 0.
+  - Only currently enrolled learners who attempted the assessment are included. A 0% the platform records automatically for an assessment the learner never opened does not count as an attempt.
+  - Click an assessment in Assessment Engagement to see the distribution for that assessment only. The dashboard filters also apply.
+params:
+  adhoc_filters: []
+  annotation_layers: []
+  color_scheme: aspects_default
+  extra_form_data: {}
+  groupby: []
+  metrics:
+  - graded_learner_assessments
+  orientation: vertical
+  rich_tooltip: true
+  row_limit: 10000
+  show_legend: false
+  truncateXAxis: false
+  truncateYAxis: false
+  viz_type: echarts_timeseries_bar
+  xAxisForceCategorical: true
+  xAxisLabelRotation: 0
+  x_axis: highest_grade_bin
+  x_axis_sort_asc: true
+  x_axis_title: Best attempt grade (%)
+  x_axis_title_margin: 30
+  y_axis_format: SMART_NUMBER
+  y_axis_title: Learners
+  y_axis_title_margin: 40
+  y_axis_title_position: Left
+query_context: null
+slice_name: Assessment Grade Distribution
+tags:
+- original
+uuid: 961bc3ca-a46c-4189-bbd0-a76cbc0a8718
+version: 1.0.0
+viz_type: echarts_timeseries_bar
