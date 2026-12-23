@@ -196,6 +196,30 @@ columns:
   python_date_format: null
   type: String
   verbose_name: Responses
+- advanced_data_type: null
+  column_name: correct_submits
+  description: Number of the learner's correct submits on the problem, including retries.
+  expression: null
+  extra: {}
+  filterable: false
+  groupby: false
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: UInt64
+  verbose_name: Correct Submits
+- advanced_data_type: null
+  column_name: incorrect_submits
+  description: Number of the learner's incorrect submits on the problem, including retries.
+  expression: null
+  extra: {}
+  filterable: false
+  groupby: false
+  is_active: true
+  is_dttm: false
+  python_date_format: null
+  type: UInt64
+  verbose_name: Incorrect Submits
 database_uuid: 21174b6c-4d40-4958-8161-d6c3cf5e77b6
 default_endpoint: null
 description: null
@@ -207,9 +231,8 @@ main_dttm_col: emission_time
 metrics:
 - currency: null
   d3format: null
-  description: null
-  expression: "  ROUND(\r\n    (SUM(CASE WHEN not success THEN attempts ELSE 0 END))\
-    \ /\r\n    SUM(attempts), 2\r\n  )"
+  description: Share of all submits, including retries, that were incorrect.
+  expression: SUM(incorrect_submits) / nullIf(SUM(correct_submits) + SUM(incorrect_submits), 0)
   extra:
     warning_markdown: ''
   metric_name: incorrect_percent
@@ -218,9 +241,8 @@ metrics:
   warning_text: null
 - currency: null
   d3format: null
-  description: null
-  expression: "  ROUND(\r\n    (SUM(CASE WHEN success THEN attempts ELSE 0 END)) /\r\
-    \n    SUM(attempts), 2\r\n  )"
+  description: Share of all submits, including retries, that were correct.
+  expression: SUM(correct_submits) / nullIf(SUM(correct_submits) + SUM(incorrect_submits), 0)
   extra:
     warning_markdown: ''
   metric_name: correct_percent
@@ -229,8 +251,8 @@ metrics:
   warning_text: null
 - currency: null
   d3format: null
-  description: null
-  expression: SUM(CASE WHEN NOT success THEN attempts ELSE 0 END)
+  description: Number of incorrect submits, including retries.
+  expression: SUM(incorrect_submits)
   extra:
     warning_markdown: ''
   metric_name: incorrect_attempts
@@ -239,8 +261,8 @@ metrics:
   warning_text: null
 - currency: null
   d3format: null
-  description: null
-  expression: SUM(CASE WHEN success THEN attempts ELSE 0 END)
+  description: Number of correct submits, including retries.
+  expression: SUM(correct_submits)
   extra:
     warning_markdown: ''
   metric_name: correct_attempts
