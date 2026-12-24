@@ -217,8 +217,10 @@ metrics:
   warning_text: null
 - currency: null
   d3format: null
-  description: null
-  expression: AVG(selected_learner_percent_correct)
+  description: Share of the selected learners' submits that were correct, retries
+    included.
+  expression: SUM(virtual_table.correct_attempts_by_learner) / nullIf(SUM(virtual_table.correct_attempts_by_learner)
+    + SUM(virtual_table.incorrect_attempts_by_learner), 0)
   extra:
     warning_markdown: ''
   metric_name: selected_learner_correct_percent
@@ -227,8 +229,10 @@ metrics:
   warning_text: null
 - currency: null
   d3format: null
-  description: null
-  expression: AVG(selected_learner_percent_incorrect)
+  description: Share of the selected learners' submits that were incorrect, retries
+    included.
+  expression: SUM(virtual_table.incorrect_attempts_by_learner) / nullIf(SUM(virtual_table.correct_attempts_by_learner)
+    + SUM(virtual_table.incorrect_attempts_by_learner), 0)
   extra:
     warning_markdown: ''
   metric_name: selected_learner_incorrect_percent
